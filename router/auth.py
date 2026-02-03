@@ -23,34 +23,42 @@ def make_dicts(cursor, row):
 @auth.before_request
 def check_token(): 
     """
-    The function `check_token` checks if a user token is valid and redirects the user to different
-    endpoints based on the token's validity and the endpoint being accessed.
-    :return: The `check_token()` function returns either `None`, a redirect to the 'collection' endpoint
-    if the existing token is valid, a redirect to the 'auth.login' endpoint if the token is not valid,
-    or a redirect to the 'home' endpoint if there is no existing token.
+    The `check_token` function checks for the validity of a user token and redirects the user to
+    appropriate pages based on the token status and request endpoint.
+    :return: The `check_token()` function returns either `None`, a redirect to the 'collection' route,
+    or a redirect to the 'auth.login' route based on the conditions and logic within the function.
+    - No token → cannot access logout or collection → redirect to login
+    - Valid token → cannot access login or register → redirect to collection 
+    - Valid token → logout is allowed
+    - Invalid token → clear session → redirect to login
+
     """
-    
-    public_endpoints = {
-        'auth.login',
-        'auth.register',
-        'auth.logout',
-        'home'
-    }
-    if request.endpoint in public_endpoints:
-        return None
     
     existing_token = session.get('user_token')
     
     if existing_token: 
+                
         valid_token = validate_token(existing_token, output=False)
         if valid_token['valid']: 
-            return redirect(url_for('collection'))
+            if request.endpoint == 'auth.logout': 
+                return None
+            else: 
+                return redirect(url_for('collection'))
         else: 
             session.clear()
             return redirect(url_for('auth.login'))
         
     else: 
-        return redirect(url_for('home'))
+        if request.endpoint in ['collection', 'auth.logout']:
+            return redirect(url_for('auth.login'))
+        
+        return None
+    
+
+     
+    
+
+        
 
 
 
