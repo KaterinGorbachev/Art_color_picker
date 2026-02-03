@@ -1,0 +1,38 @@
+{% extends 'layout.html' %}
+
+{% block head_scripts %}
+{% endblock %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<main id="main_pages">
+    <h2>Register</h2>
+    <p>Register to create your collections</p>
+
+    <form action="{{ url_for('auth.register') }}" method="post">
+        <div>
+            <label for="email">Email:</label>
+            <input type="email" name="email" placeholder="Enter email@example.com" 
+            required>
+        </div>
+        <div>
+            <label for="password" >Password:</label>
+            <input type="password" name="password" placeholder="Enter minimum 6 characters" 
+            minlength="6"
+            required>
+        </div>
+
+        <button type="submit">Registrate</button>
+        
+    </form>
+
+    <div >
+        <p >If you  have an account</p>
+        <a href="{{ url_for('auth.login') }}" >Please, log in</a>
+
+    </div>
+
+</main>
+
+{% endblock %}

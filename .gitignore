@@ -1,0 +1,11 @@
+.env
+.venv
+venv/
+env/
+entornosvirtuales/
+venev/
+
+art_color_picker_DB_script__Japan_colors_DB.py
+art_color_picker_DB_script*
+
+__pycache__
