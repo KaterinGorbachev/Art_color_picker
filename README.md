@@ -42,6 +42,14 @@ of Sanzo Wada "A dictionary of color combinations"
 
 @pung-one and his [project](https://github.com/mattdesl/dictionary-of-colour-combinations.git)  [web-site with color combinations from the japanese book](https://www.wada-sanzo-colors.com/about)
 
+----
+
+## API 
+
+You can get the color combinations from the API. The API is available at https://art-color.onrender.com/api/colors. You can use it to get the color combinations in JSON format.
+
+Also palettes are available at https://art-color.onrender.com/api/palettes. You can use it to get the palettes in JSON format.
+
 
 ----
 
