@@ -19,7 +19,7 @@ import logging
 # =========================
 # Third-party imports
 # =========================
-from flask import Flask, session, render_template, request, g, abort, Blueprint, redirect, url_for
+from flask import Flask, session, render_template, request, g, abort, Blueprint, redirect, url_for, jsonify
 from dotenv import load_dotenv
 from werkzeug.exceptions import HTTPException
 from flask_caching import Cache
@@ -29,6 +29,11 @@ from flask_caching import Cache
 # =========================
 from router.auth import auth
 from authtoken import validate_token
+
+# =========================
+# API for React Native
+# =========================
+from router.api import api
 
 
 # =========================
@@ -50,6 +55,7 @@ app.secret_key = secretkey
 cache = Cache(app, config={'CACHE_TYPE': 'SimpleCache'})
 
 app.register_blueprint(auth)
+app.register_blueprint(api)
 
 # =========================
 # Custom Exceptions
@@ -489,6 +495,8 @@ def collection():
     
     except Exception as e:
         raise AppError("Could not get collection", 500) from e
+
+
 
 
 @app.route('/healthz')
